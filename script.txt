@@ -1,0 +1,13 @@
+D:
+
+CD OneDrive
+
+python --version
+
+CD CRYPTO
+
+python -m venv venv
+
+venv\Scripts\activate
+
+python app.py

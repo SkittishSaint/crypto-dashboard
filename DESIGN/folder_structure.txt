@@ -1,0 +1,48 @@
+crypto_trading_system/
+│
+├── data/                       # All market data
+│   ├── raw/                    # Raw CSV or API dumps
+│   │   ├── btc.csv
+│   │   ├── eth.csv
+│   │   └── sol.csv
+│   │
+│   └── processed/              # Cleaned & feature-ready data
+│
+├── core/                       # Core shared logic
+│   ├── data_loader.py          # CSV / API loader (CoinGecko)
+│   ├── indicators.py           # RSI, MACD, MA, etc.
+│   ├── risk.py                 # Volatility & risk scoring
+│   └── utils.py                # Helper functions
+│
+├── models/                     # Independent prediction engines
+│   ├── model_1_patterns/       # MODEL 1: Chart Patterns
+│   │   ├── pattern_detector.py # H&S, Inverse H&S, Double Top/Bottom
+│   │   ├── signal_generator.py # BUY/SELL from patterns
+│   │   └── backtest.py         # Paper trading for patterns
+│   │
+│   ├── model_2_indicators/     # MODEL 2: Technical Indicators
+│   │   ├── indicator_strategy.py
+│   │   └── backtest.py
+│   │
+│   └── model_3_ml/             # MODEL 3: ML + Risk
+│       ├── train.py            # Linear / LSTM models
+│       ├── predict.py          # ML predictions
+│       └── backtest.py
+│
+├── evaluation/                 # Performance evaluation
+│   ├── metrics.py              # Return, Drawdown, Sharpe, Win-rate
+│   └── compare_strategies.py   # Compare Model 1 vs 2 vs 3
+│
+├── paper_trading/              # Shared trading simulator
+│   └── simulator.py
+│
+├── api/                        # Real-time API integration
+│   └── coingecko.py
+│
+├── ui/                         # UI layer (later Flask)
+│   ├── templates/
+│   └── static/
+│
+├── main.py                     # Entry point (run experiments)
+├── requirements.txt
+└── README.md
